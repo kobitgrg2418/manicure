@@ -13,7 +13,7 @@ const heroPosterPath = join(
 const heroVideoSize = existsSync(heroVideoPath)
   ? statSync(heroVideoPath).size
   : 0;
-const maximumHeroVideoSize = 3 * 1024 * 1024;
+const maximumHeroVideoSize = 12 * 1024 * 1024;
 const heroMedia = {
   videoAvailable: heroVideoSize > 0 && heroVideoSize <= maximumHeroVideoSize,
   videoTooLarge: heroVideoSize > maximumHeroVideoSize,

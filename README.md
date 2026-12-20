@@ -10,14 +10,13 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open the local URL printed by the development server.
 
 Use `npm run lint` and `npm run build` to check the app.
 
 ## Images and booking
 
-The original hero video is preserved as `public/images/hero.mp4`. The site uses
-the silent, compressed `hero-web.webm` and `hero-web.mp4` versions, with
+The hero video is `public/images/hero.mp4`, with
 `public/images/hero-poster.jpg` shown while loading and for reduced-motion
 visitors. Update the paths in `src/config/images.ts` to use other studio media.
 

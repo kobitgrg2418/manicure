@@ -13,7 +13,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { images } from "@/config/images";
-import { businessDetails, mapsUrl } from "@/config/site";
+import {
+  businessDetails,
+  mapsUrl,
+  placeholderLinks,
+  placeholders,
+} from "@/config/site";
 import {
   createWhatsAppBookingUrl,
   type BookingDetails,
@@ -70,6 +75,13 @@ export default function SalonHome({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogCloseRef = useRef<HTMLButtonElement>(null);
   const serviceTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const galleryDialogRef = useRef<HTMLDialogElement>(null);
+  const galleryCloseRef = useRef<HTMLButtonElement>(null);
+  const galleryStartXRef = useRef<number | null>(null);
+  const phonePoppedServiceRef = useRef<ServiceName | null>(null);
+  const [activeService, setActiveService] = useState<ServiceName | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
+  const [mobileBarVisible, setMobileBarVisible] = useState(true);
   const [booking, setBooking] = useState(initialBooking);
   const [error, setError] = useState("");
   const [whatsAppUrl, setWhatsAppUrl] = useState("");
@@ -114,6 +126,21 @@ export default function SalonHome({
           },
         });
       });
+
+      pageRef.current?.querySelectorAll<HTMLElement>(".about-visual img").forEach(
+        (image) => {
+          gsap.to(image, {
+            yPercent: 8,
+            ease: "none",
+            scrollTrigger: {
+              trigger: image.closest(".about-visual"),
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          });
+        },
+      );
     }, pageRef);
 
     return () => {
@@ -153,16 +180,50 @@ export default function SalonHome({
 
     if (selectedService && !dialog.open) {
       dialog.showModal();
+      document.body.style.overflow = "hidden";
       dialogCloseRef.current?.focus();
     } else if (!selectedService && dialog.open) {
       dialog.close();
+      document.body.style.overflow = "";
       serviceTriggerRef.current?.focus();
     }
 
     return () => {
       if (dialog.open) dialog.close();
+      document.body.style.overflow = "";
     };
   }, [selectedService]);
+
+  useEffect(() => {
+    const bookingSection = document.getElementById("booking");
+    if (!bookingSection) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setMobileBarVisible(!entry.isIntersecting),
+      { rootMargin: "-20% 0px -55% 0px", threshold: 0 },
+    );
+    observer.observe(bookingSection);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const dialog = galleryDialogRef.current;
+    if (!dialog) return;
+
+    if (galleryIndex !== null && !dialog.open) {
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+      galleryCloseRef.current?.focus();
+    } else if (galleryIndex === null && dialog.open) {
+      dialog.close();
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = "";
+    };
+  }, [galleryIndex]);
 
   function updateField(field: keyof BookingDetails, value: string) {
     setBooking((current) => ({ ...current, [field]: value }));
@@ -180,6 +241,91 @@ export default function SalonHome({
 
   function closeServiceFromBackdrop(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) setSelectedService(null);
+  }
+
+  function popServiceCard(card: HTMLButtonElement, serviceName: ServiceName) {
+    if (reducedMotion) {
+      setActiveService(serviceName);
+      return;
+    }
+
+    setActiveService(serviceName);
+    gsap.killTweensOf(card);
+    gsap.to(card, {
+      y: -8,
+      scale: 1.055,
+      rotate: 0.6,
+      boxShadow: "0 24px 55px rgba(46, 36, 34, 0.24)",
+      duration: 0.48,
+      ease: "back.out(1.7)",
+    });
+
+    card.parentElement?.querySelectorAll<HTMLButtonElement>(".service-card").forEach(
+      (otherCard) => {
+        if (otherCard === card) return;
+        gsap.killTweensOf(otherCard);
+        gsap.to(otherCard, {
+          scale: 0.97,
+          opacity: 0.72,
+          duration: 0.32,
+          ease: "power2.out",
+        });
+      },
+    );
+  }
+
+  function resetServiceCard(card: HTMLButtonElement) {
+    setActiveService(null);
+    if (reducedMotion) return;
+
+    gsap.killTweensOf(card);
+    gsap.to(card, {
+      y: 0,
+      scale: 1,
+      rotate: 0,
+      boxShadow: "0 0 0 rgba(46, 36, 34, 0)",
+      duration: 0.36,
+      ease: "power2.out",
+    });
+
+    card.parentElement?.querySelectorAll<HTMLButtonElement>(".service-card").forEach(
+      (otherCard) => {
+        gsap.killTweensOf(otherCard);
+        gsap.to(otherCard, {
+          scale: 1,
+          opacity: 1,
+          duration: 0.32,
+          ease: "power2.out",
+        });
+      },
+    );
+  }
+
+  function handleServiceCardClick(
+    service: SalonService,
+    event: MouseEvent<HTMLButtonElement>,
+  ) {
+    const card = event.currentTarget;
+    const isPhone = window.matchMedia("(max-width: 680px)").matches;
+
+    popServiceCard(card, service.name);
+    if (!isPhone || event.detail === 0) {
+      openService(service, event);
+      phonePoppedServiceRef.current = null;
+    } else if (phonePoppedServiceRef.current === service.name) {
+      openService(service, event);
+      phonePoppedServiceRef.current = null;
+    } else {
+      phonePoppedServiceRef.current = service.name;
+    }
+  }
+
+  function moveGallery(direction: number) {
+    if (galleryIndex === null) return;
+    setGalleryIndex(
+      (galleryIndex + direction + images.gallery.length) %
+        images.gallery.length,
+    );
   }
 
   function bookThisService(serviceName: ServiceName) {
@@ -291,7 +437,7 @@ export default function SalonHome({
                 priority
                 sizes="100vw"
               />
-            ) : !heroMedia.posterAvailable ? (
+            ) : !heroMedia.posterAvailable && !heroMedia.videoAvailable ? (
               <div className="hero-placeholder" role="img" aria-label="Hero media placeholder">
                 <span className="hero-placeholder-label">Hero media placeholder</span>
                 <span className="hero-placeholder-copy">
@@ -311,15 +457,12 @@ export default function SalonHome({
                 loop
                 playsInline
                 preload="metadata"
-                poster={
-                  heroMedia.posterAvailable
-                    ? images.heroPoster.src
-                    : undefined
-                }
+                disablePictureInPicture
+                controlsList="nodownload noplaybackrate"
+                poster={images.heroPoster.src}
                 aria-hidden="true"
                 tabIndex={-1}
               >
-                <source src={`/${images.heroVideoWebm}`} type="video/webm" />
                 <source src={`/${images.heroVideo}`} type="video/mp4" />
               </video>
             )}
@@ -409,15 +552,31 @@ export default function SalonHome({
                     className="service-card"
                     key={service.name}
                     type="button"
+                    data-active={activeService === service.name ? "true" : undefined}
                     aria-haspopup="dialog"
-                    aria-label={`View ${service.name} service details`}
-                    onClick={(event) => openService(service, event)}
+                    aria-label={`Pop ${service.name} card and view details`}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") {
+                        popServiceCard(event.currentTarget, service.name);
+                      }
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === "mouse") {
+                        resetServiceCard(event.currentTarget);
+                      }
+                    }}
+                    onFocus={(event) => popServiceCard(event.currentTarget, service.name)}
+                    onBlur={(event) => resetServiceCard(event.currentTarget)}
+                    onClick={(event) => handleServiceCardClick(service, event)}
                   >
                     <Image
                       className="service-card-image"
                       src={photo.src}
-                      alt=""
+                      alt={photo.alt}
                       fill
+                      priority={
+                        service.name === "Nails" || service.name === "Pedicure"
+                      }
                       sizes="(max-width: 680px) 45vw, (max-width: 1000px) 30vw, 20vw"
                     />
                     <span className="service-card-shade" />
@@ -437,6 +596,50 @@ export default function SalonHome({
             <a className="section-book-link" href="#booking">
               Book an appointment <span aria-hidden="true">→</span>
             </a>
+          </div>
+        </section>
+
+        <div className="service-marquee" role="region" aria-label="Services">
+          <div className="service-marquee-track" aria-hidden="true">
+            {[...businessDetails.services, ...businessDetails.services].map(
+              (service, index) => (
+                <span key={`${service.name}-${index}`}>
+                  {service.name}
+                  <i>✦</i>
+                </span>
+              ),
+            )}
+          </div>
+        </div>
+
+        <section
+          className="booking-steps section-pad"
+          aria-labelledby="booking-steps-title"
+        >
+          <div className="page-shell">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Simple from the start</p>
+                <h2 id="booking-steps-title">How booking works.</h2>
+              </div>
+            </div>
+            <ol className="booking-steps-grid">
+              <li>
+                <span className="step-number">1</span>
+                <p className="step-title">Choose a service</p>
+                <p>Explore the menu and select what suits your moment.</p>
+              </li>
+              <li>
+                <span className="step-number">2</span>
+                <p className="step-title">Send your request</p>
+                <p>Share your preferred date and time on WhatsApp.</p>
+              </li>
+              <li>
+                <span className="step-number">3</span>
+                <p className="step-title">Wait for confirmation</p>
+                <p>The studio will reply directly to confirm the appointment.</p>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -592,7 +795,7 @@ export default function SalonHome({
           <div className="page-shell">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">A closer look</p>
+                <p className="eyebrow">Our work</p>
                 <h2 id="gallery-title">Little details, lovely moments.</h2>
               </div>
               <a className="text-link" href="#booking">
@@ -601,24 +804,38 @@ export default function SalonHome({
             </div>
             <div className="gallery-grid">
               {images.gallery.map((image, index) => (
-                <figure
+                <button
                   className={`gallery-tile gallery-tile-${index + 1}`}
                   key={image.src}
+                  type="button"
+                  aria-label={`View ${
+                    index === 0
+                      ? "Makeup"
+                      : index === 1
+                        ? "Manicure"
+                        : index === 2
+                          ? "Pedicure"
+                          : "Lashes"
+                  } in large size`}
+                  onClick={() => setGalleryIndex(index)}
                 >
                   <Image
                     src={image.src}
                     alt={image.alt}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 680px) 90vw, (max-width: 900px) 45vw, 36vw"
                   />
-                  <figcaption className="gallery-label">
+                  <span className="gallery-label">
                     {index === 0
-                      ? "Nails"
+                      ? "Makeup"
                       : index === 1
-                        ? "Beauty details"
-                        : "Manicure"}
-                  </figcaption>
-                </figure>
+                        ? "Manicure"
+                        : index === 2
+                          ? "Pedicure"
+                          : "Lashes"}
+                  </span>
+                </button>
               ))}
             </div>
           </div>
@@ -632,9 +849,10 @@ export default function SalonHome({
           <div className="page-shell about-grid">
             <div className="about-visual">
               <Image
-                src={images.studio.src}
-                alt={images.studio.alt}
+                src="/images/makeup.jpg"
+                alt="A makeup look created at the studio"
                 fill
+                loading="lazy"
                 sizes="(max-width: 680px) 90vw, 46vw"
               />
             </div>
@@ -649,6 +867,76 @@ export default function SalonHome({
               <a className="button" href="#booking">
                 Book an appointment <span aria-hidden="true">→</span>
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="studio-info section-pad" aria-labelledby="studio-info-title">
+          <div className="page-shell studio-info-grid">
+            <div>
+              <p className="eyebrow">Plan your visit</p>
+              <h2 id="studio-info-title">Hours &amp; prices.</h2>
+            </div>
+            <div className="info-card">
+              <h3>Opening hours</h3>
+              <p className="placeholder-text">{placeholders.openingHours}</p>
+            </div>
+            <div className="info-card">
+              <h3>Prices</h3>
+              <p className="placeholder-text">{placeholders.prices}</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section section-pad" aria-labelledby="faq-title">
+          <div className="page-shell faq-grid">
+            <div>
+              <p className="eyebrow">Good to know</p>
+              <h2 id="faq-title">Frequently asked.</h2>
+            </div>
+            <div className="faq-list">
+              <details open>
+                <summary>How do I book?</summary>
+                <p>Choose a service, then send your preferred date and time through the WhatsApp booking form. The studio confirms directly.</p>
+              </details>
+              <details>
+                <summary>How do I change or cancel a time?</summary>
+                <p>{placeholders.policyAnswer} — contact the studio directly through WhatsApp or call 9846774463.</p>
+              </details>
+              <details>
+                <summary>What should I bring?</summary>
+                <p>{placeholders.policyAnswer} — for exact preparation advice, send a message before your appointment.</p>
+              </details>
+              <details>
+                <summary>Where are you located?</summary>
+                <p>Sundar Marg, Mandi Gali, Pokhara, Nepal. Use the Google Maps link in the contact section.</p>
+              </details>
+              <details>
+                <summary>How much do services cost?</summary>
+                <p>{placeholders.prices}. Contact the studio for current pricing.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section className="review-section section-pad" aria-labelledby="review-title">
+          <div className="page-shell review-grid">
+            <div>
+              <p className="eyebrow">Client voices</p>
+              <h2 id="review-title">What our clients say.</h2>
+            </div>
+            <div className="review-placeholder" role="note">
+              <p>Real client reviews will appear here.</p>
+              <span>Placeholder — waiting for approved reviews.</span>
+              {placeholderLinks.googleReviews.startsWith("http") ? (
+                <a className="text-link" href={placeholderLinks.googleReviews} target="_blank" rel="noreferrer">
+                  View Google reviews <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <button className="text-link placeholder-link" type="button" disabled>
+                  Google reviews: ADD GOOGLE REVIEWS URL
+                </button>
+              )}
             </div>
           </div>
         </section>
@@ -687,6 +975,26 @@ export default function SalonHome({
                   {businessDetails.address.country}
                 </address>
               </div>
+              <div className="contact-detail social-links">
+                <span>Social</span>
+                <div>
+                  {placeholderLinks.instagram.startsWith("http") ? (
+                    <a href={placeholderLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
+                  ) : (
+                    <span>Instagram: ADD URL</span>
+                  )}
+                  {placeholderLinks.facebook.startsWith("http") ? (
+                    <a href={placeholderLinks.facebook} target="_blank" rel="noreferrer">Facebook</a>
+                  ) : (
+                    <span>Facebook: ADD URL</span>
+                  )}
+                  {placeholderLinks.tiktok.startsWith("http") ? (
+                    <a href={placeholderLinks.tiktok} target="_blank" rel="noreferrer">TikTok</a>
+                  ) : (
+                    <span>TikTok: ADD URL</span>
+                  )}
+                </div>
+              </div>
               <div className="contact-cta">
                 <p>Have a date in mind?</p>
                 <a className="button" href="#booking">
@@ -704,16 +1012,98 @@ export default function SalonHome({
               <a href="#services">Services</a>
               <a href="#booking">Book appointment</a>
               <a href={phoneLink}>Call {businessDetails.phone}</a>
+              {placeholderLinks.instagram.startsWith("http") && (
+                <a href={placeholderLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
+              )}
+              {placeholderLinks.facebook.startsWith("http") && (
+                <a href={placeholderLinks.facebook} target="_blank" rel="noreferrer">Facebook</a>
+              )}
+              {placeholderLinks.tiktok.startsWith("http") && (
+                <a href={placeholderLinks.tiktok} target="_blank" rel="noreferrer">TikTok</a>
+              )}
             </nav>
             <p>Pokhara, Nepal</p>
           </div>
         </footer>
 
-        <div className="mobile-booking">
-          <a className="button" href="#booking">
-            Book appointment <span aria-hidden="true">→</span>
+        <div className={`mobile-actions${mobileBarVisible ? "" : " is-hidden"}`} aria-label="Quick actions">
+          <a href={phoneLink}>
+            <span>Call</span>
+          </a>
+          <a href={placeholderLinks.whatsapp} target="_blank" rel="noreferrer">
+            <span>WhatsApp</span>
+          </a>
+          <a className="mobile-actions-book" href="#booking">
+            <span>Book</span>
           </a>
         </div>
+
+        <dialog
+          className="gallery-dialog"
+          ref={galleryDialogRef}
+          aria-label="Image gallery"
+          aria-modal="true"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setGalleryIndex(null);
+            if (event.key === "ArrowLeft") moveGallery(-1);
+            if (event.key === "ArrowRight") moveGallery(1);
+          }}
+          onCancel={() => setGalleryIndex(null)}
+          onClose={() => setGalleryIndex(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setGalleryIndex(null);
+          }}
+          onPointerDown={(event) => {
+            galleryStartXRef.current = event.clientX;
+          }}
+          onPointerUp={(event) => {
+            if (galleryStartXRef.current === null) return;
+            const distance = event.clientX - galleryStartXRef.current;
+            galleryStartXRef.current = null;
+            if (Math.abs(distance) > 50) moveGallery(distance > 0 ? -1 : 1);
+          }}
+        >
+          {galleryIndex !== null && (
+            <div className="gallery-dialog-content">
+              <button
+                className="gallery-dialog-close"
+                type="button"
+                ref={galleryCloseRef}
+                aria-label="Close image"
+                onClick={() => setGalleryIndex(null)}
+              >
+                ×
+              </button>
+              <button
+                className="gallery-arrow gallery-arrow-prev"
+                type="button"
+                aria-label="Previous image"
+                onClick={() => moveGallery(-1)}
+              >
+                ←
+              </button>
+              <div className="gallery-dialog-image">
+                <Image
+                  src={images.gallery[galleryIndex].src}
+                  alt={images.gallery[galleryIndex].alt}
+                  fill
+                  sizes="(max-width: 680px) 94vw, 82vw"
+                />
+              </div>
+              <button
+                className="gallery-arrow gallery-arrow-next"
+                type="button"
+                aria-label="Next image"
+                onClick={() => moveGallery(1)}
+              >
+                →
+              </button>
+              <p className="gallery-dialog-count" aria-live="polite">
+                {galleryIndex + 1} / {images.gallery.length}
+              </p>
+            </div>
+          )}
+        </dialog>
 
         <dialog
           className="service-dialog"

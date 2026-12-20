@@ -1,6 +1,5 @@
 export const images = {
-  heroVideo: "images/hero-web.mp4",
-  heroVideoWebm: "images/hero-web.webm",
+  heroVideo: "images/hero.mp4",
   heroPoster: {
     src: "/images/hero-poster.jpg",
     alt: "Close-up of manicured hands with pale pink nails",
@@ -12,10 +11,8 @@ export const images = {
       "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&h=630&q=85",
   },
   studio: {
-    src: "/images/beauty-portrait.jpg",
-    alt: "A beauty portrait",
-    source:
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1100&q=82",
+    src: "/images/nail-detail.jpg",
+    alt: "A close-up beauty detail with polished nails",
   },
   servicePhotos: {
     Nails: {
@@ -25,48 +22,38 @@ export const images = {
         "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1100&q=82",
     },
     Lashes: {
-      src: "/images/beauty-portrait.jpg",
-      alt: "A close-up beauty portrait",
-      source:
-        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/lashes.jpg",
+      alt: "A polished lash look",
     },
     Makeup: {
-      src: "/images/beauty-portrait.jpg",
-      alt: "A beauty portrait with softly styled makeup",
-      source:
-        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/makeup.jpg",
+      alt: "A polished makeup look",
     },
     Manicure: {
-      src: "/images/nail-detail.jpg",
-      alt: "A close-up manicure detail",
-      source:
-        "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/manicure.jpg",
+      alt: "A polished manicure",
     },
     Pedicure: {
-      src: "/images/studio-moment.jpg",
-      alt: "A beauty detail from a studio setting",
-      source:
-        "https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/pedicure.jpg",
+      alt: "A polished pedicure",
     },
   },
   gallery: [
     {
-      src: "/images/nail-art.jpg",
-      alt: "A close-up of nail art",
-      source:
-        "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/makeup.jpg",
+      alt: "A polished makeup look",
     },
     {
-      src: "/images/studio-moment.jpg",
-      alt: "A beauty detail from a studio setting",
-      source:
-        "https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/manicure.jpg",
+      alt: "A polished manicure",
     },
     {
-      src: "/images/nail-detail.jpg",
-      alt: "A manicure detail in warm light",
-      source:
-        "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1100&q=82",
+      src: "/images/pedicure.jpg",
+      alt: "A polished pedicure",
+    },
+    {
+      src: "/images/lashes.jpg",
+      alt: "A polished lash look",
     },
   ],
 } as const;

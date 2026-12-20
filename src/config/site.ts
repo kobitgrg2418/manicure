@@ -34,3 +34,17 @@ export const businessDetails = {
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${businessDetails.address.street}, ${businessDetails.address.locality}, ${businessDetails.address.country}`,
 )}`;
+
+export const placeholderLinks = {
+  whatsapp: `https://wa.me/${businessDetails.phone}`,
+  googleReviews: "ADD_GOOGLE_REVIEWS_URL",
+  instagram: "ADD_INSTAGRAM_URL",
+  facebook: "ADD_FACEBOOK_URL",
+  tiktok: "ADD_TIKTOK_URL",
+} as const;
+
+export const placeholders = {
+  openingHours: "ADD OPENING HOURS",
+  prices: "ADD PRICES",
+  policyAnswer: "ADD ANSWER",
+} as const;
