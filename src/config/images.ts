@@ -1,59 +1,66 @@
 export const images = {
-  heroVideo: "images/hero.mp4",
+  heroVideo: "/images/hero.mp4",
   heroPoster: {
     src: "/images/hero-poster.jpg",
-    alt: "Close-up of manicured hands with pale pink nails",
-  },
-  socialPreview: {
-    src: "/images/nail-detail.jpg",
-    alt: "A close-up beauty detail with polished nails",
-    source:
-      "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&h=630&q=85",
-  },
-  studio: {
-    src: "/images/nail-detail.jpg",
-    alt: "A close-up beauty detail with polished nails",
+    alt: "Hero media placeholder showing an eye treatment",
   },
   servicePhotos: {
-    Nails: {
+    nails: {
       src: "/images/nail-art.jpg",
-      alt: "A close-up of nail art",
-      source:
-        "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1100&q=82",
+      alt: "Photo placeholder showing nail art",
+      isPlaceholder: true,
     },
-    Lashes: {
+    lashes: {
       src: "/images/lashes.jpg",
-      alt: "A polished lash look",
+      alt: "Photo placeholder showing a lash treatment",
+      isPlaceholder: true,
     },
-    Makeup: {
+    makeup: {
       src: "/images/makeup.jpg",
-      alt: "A polished makeup look",
+      alt: "Photo placeholder showing a makeup treatment",
+      isPlaceholder: true,
     },
-    Manicure: {
+    manicure: {
       src: "/images/manicure.jpg",
-      alt: "A polished manicure",
+      alt: "Photo placeholder showing a manicure",
+      isPlaceholder: true,
     },
-    Pedicure: {
+    pedicure: {
       src: "/images/pedicure.jpg",
-      alt: "A polished pedicure",
+      alt: "Photo placeholder showing a pedicure",
+      isPlaceholder: true,
     },
   },
   gallery: [
     {
       src: "/images/makeup.jpg",
-      alt: "A polished makeup look",
+      alt: "Photo placeholder showing a makeup treatment",
+      label: "Makeup",
+      isPlaceholder: true,
     },
     {
       src: "/images/manicure.jpg",
-      alt: "A polished manicure",
+      alt: "Photo placeholder showing a manicure",
+      label: "Manicure",
+      isPlaceholder: true,
     },
     {
       src: "/images/pedicure.jpg",
-      alt: "A polished pedicure",
+      alt: "Photo placeholder showing a pedicure",
+      label: "Pedicure",
+      isPlaceholder: true,
     },
     {
       src: "/images/lashes.jpg",
-      alt: "A polished lash look",
+      alt: "Photo placeholder showing a lash treatment",
+      label: "Lashes",
+      isPlaceholder: true,
+    },
+    {
+      src: "/images/nail-detail.jpg",
+      alt: "Photo placeholder showing a nail look",
+      label: "Nails",
+      isPlaceholder: true,
     },
   ],
 } as const;

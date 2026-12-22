@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import { images } from "@/config/images";
+import Link from "next/link";
+import { MobileActionBar, SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { businessDetails } from "@/config/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -16,9 +19,12 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nimol Nails and Beauty Studio | Pokhara",
+  title: {
+    default: "Nimol Nails and Beauty Studio | Pokhara",
+    template: "%s | Nimol Nails and Beauty Studio",
+  },
   description:
-    "Explore nails, lashes, makeup, manicure, and pedicure at Nimol Nails and Beauty Studio in Pokhara. Request an appointment over WhatsApp.",
+    "Nails, lashes, makeup, manicure, and pedicure at Nimol Nails and Beauty Studio in Pokhara.",
   openGraph: {
     title: "Nimol Nails and Beauty Studio | Pokhara",
     description:
@@ -26,19 +32,51 @@ export const metadata: Metadata = {
     siteName: "Nimol Nails and Beauty Studio",
     locale: "en_NP",
     type: "website",
-    images: [
-      {
-        url: images.socialPreview.source,
-        alt: images.socialPreview.alt,
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  name: businessDetails.name,
+  telephone: businessDetails.telephone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: businessDetails.address.street,
+    addressLocality: businessDetails.address.locality,
+    addressCountry: businessDetails.address.country,
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Beauty services",
+    itemListElement: businessDetails.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.name,
       },
-    ],
+    })),
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Link className="skip-link" href="#main-content">
+          Skip to content
+        </Link>
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+        <MobileActionBar />
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          type="application/ld+json"
+        />
+      </body>
     </html>
   );
 }
