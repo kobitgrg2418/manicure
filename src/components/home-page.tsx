@@ -149,11 +149,6 @@ export default function HomePage({
                       sizes="(max-width: 680px) 86vw, 30vw"
                       src={photo.src}
                     />
-                    {photo.isPlaceholder && (
-                      <span className="photo-placeholder-tag">
-                        Photo placeholder
-                      </span>
-                    )}
                   </div>
                   <div className="service-preview-copy">
                     <h3>{service.name}</h3>
@@ -214,12 +209,11 @@ export default function HomePage({
         <div className="page-shell studio-preview">
           <div className="studio-preview-image">
             <Image
-              alt="Photo placeholder showing a nail treatment"
+              alt="Manicure treatment in progress"
               fill
               sizes="(max-width: 680px) 100vw, 50vw"
               src={images.servicePhotos.manicure.src}
             />
-            <span className="photo-placeholder-tag">Photo placeholder</span>
           </div>
           <div className="studio-preview-copy">
             <p className="eyebrow">The studio</p>

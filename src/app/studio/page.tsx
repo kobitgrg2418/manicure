@@ -26,12 +26,11 @@ export default function StudioPage() {
         <div className="page-shell studio-story">
           <div className="studio-story-image">
             <Image
-              alt="Photo placeholder showing nail care"
+              alt="Nail care in progress"
               fill
               sizes="(max-width: 680px) 100vw, 50vw"
               src={images.servicePhotos.nails.src}
             />
-            <span className="photo-placeholder-tag">Photo placeholder</span>
           </div>
           <div>
             <p className="eyebrow">Nimol Nails and Beauty Studio</p>

@@ -104,14 +104,8 @@ export function ServicesCatalog() {
                 sizes="(max-width: 680px) 86vw, (max-width: 1000px) 45vw, 30vw"
                 src={photo.src}
               />
-              {photo.isPlaceholder && (
-                <span className="photo-placeholder-tag">Photo placeholder</span>
-              )}
               <span className="service-card-shade" />
               <span className="service-card-copy">
-                <span className="service-card-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <span className="service-card-name">{service.name}</span>
                 <span className="service-card-action">
                   View details <ArrowIcon />
@@ -173,7 +167,6 @@ export function ServicesCatalog() {
                 sizes="(max-width: 680px) 100vw, 45vw"
                 src={images.servicePhotos[selectedService.slug].src}
               />
-              <span className="photo-placeholder-tag">Photo placeholder</span>
             </div>
             <div className="service-dialog-copy">
               <button

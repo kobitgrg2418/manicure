@@ -5,7 +5,7 @@ import {
   businessDetails,
   directionsUrl,
   mapsUrl,
-  socialPlaceholders,
+  socialLinks,
   whatsappUrl,
 } from "@/config/site";
 
@@ -81,10 +81,18 @@ export default function FindUsPage() {
                 Call the studio <ArrowIcon />
               </a>
             </div>
-            <div className="social-placeholder-list">
+            <div className="social-links">
               <span className="eyebrow">Social links</span>
-              {socialPlaceholders.map((social) => (
-                <span key={social}>{social} (link to add)</span>
+              {socialLinks.map((social) => (
+                <a
+                  aria-label={social.ariaLabel}
+                  href={social.href}
+                  key={social.label}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {social.label}
+                </a>
               ))}
             </div>
           </div>

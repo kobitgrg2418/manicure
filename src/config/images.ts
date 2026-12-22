@@ -2,65 +2,55 @@ export const images = {
   heroVideo: "/images/hero.mp4",
   heroPoster: {
     src: "/images/hero-poster.jpg",
-    alt: "Hero media placeholder showing an eye treatment",
+    alt: "Close-up of an eye during a lash treatment",
   },
   servicePhotos: {
     nails: {
       src: "/images/nail-art.jpg",
-      alt: "Photo placeholder showing nail art",
-      isPlaceholder: true,
+      alt: "Nail art manicure with a pale finish",
     },
     lashes: {
       src: "/images/lashes.jpg",
-      alt: "Photo placeholder showing a lash treatment",
-      isPlaceholder: true,
+      alt: "Lash treatment in progress",
     },
     makeup: {
       src: "/images/makeup.jpg",
-      alt: "Photo placeholder showing a makeup treatment",
-      isPlaceholder: true,
+      alt: "Makeup application in progress",
     },
     manicure: {
       src: "/images/manicure.jpg",
-      alt: "Photo placeholder showing a manicure",
-      isPlaceholder: true,
+      alt: "Manicure treatment in progress",
     },
     pedicure: {
       src: "/images/pedicure.jpg",
-      alt: "Photo placeholder showing a pedicure",
-      isPlaceholder: true,
+      alt: "Pedicure treatment in progress",
     },
   },
   gallery: [
     {
       src: "/images/makeup.jpg",
-      alt: "Photo placeholder showing a makeup treatment",
+      alt: "Makeup application in progress",
       label: "Makeup",
-      isPlaceholder: true,
     },
     {
       src: "/images/manicure.jpg",
-      alt: "Photo placeholder showing a manicure",
+      alt: "Manicure treatment in progress",
       label: "Manicure",
-      isPlaceholder: true,
     },
     {
       src: "/images/pedicure.jpg",
-      alt: "Photo placeholder showing a pedicure",
+      alt: "Pedicure treatment in progress",
       label: "Pedicure",
-      isPlaceholder: true,
     },
     {
       src: "/images/lashes.jpg",
-      alt: "Photo placeholder showing a lash treatment",
+      alt: "Lash treatment in progress",
       label: "Lashes",
-      isPlaceholder: true,
     },
     {
       src: "/images/nail-detail.jpg",
-      alt: "Photo placeholder showing a nail look",
+      alt: "Nail art close-up",
       label: "Nails",
-      isPlaceholder: true,
     },
   ],
 } as const;

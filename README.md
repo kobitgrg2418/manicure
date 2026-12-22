@@ -33,11 +33,11 @@ responsive versions when these files are present:
 - `public/images/hero-mobile.mp4` and `hero-mobile.webm`
 
 Until those files are added, the hero poster is shown. Reduced-motion visitors
-always see the poster. The existing service and gallery photos are marked as
-placeholders; replace them with studio photos and update their paths and alt
-text in `src/config/images.ts`.
+always see the poster. The current service and gallery photos are stock
+references; replace them with studio photos and update their paths and alt text
+in `src/config/images.ts`.
 
 Booking requests open WhatsApp. `src/lib/booking.ts` contains the message
 handoff. Replace the sample reviews in `src/config/reviews.ts` with approved
-client reviews, add the social URLs in the footer/contact UI, and verify the
-Google Maps address and directions links in `src/config/site.ts`.
+client reviews. The Instagram and TikTok links are in `src/config/site.ts`;
+verify the Google Maps address and directions links there as well.

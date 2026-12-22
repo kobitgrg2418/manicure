@@ -489,7 +489,6 @@ button:hover > .arrow-icon[data-direction="left"] {
   min-height: 36px;
 }
 
-.photo-placeholder-tag,
 .sample-review-tag {
   display: inline-flex;
   min-height: 25px;
@@ -505,13 +504,6 @@ button:hover > .arrow-icon[data-direction="left"] {
   letter-spacing: 0.07em;
   line-height: 1.2;
   text-transform: uppercase;
-}
-
-.photo-placeholder-tag {
-  position: absolute;
-  z-index: 2;
-  top: 12px;
-  left: 12px;
 }
 
 .booking-steps {
@@ -932,15 +924,8 @@ button:hover > .arrow-icon[data-direction="left"] {
   flex-direction: column;
 }
 
-.service-card-index {
-  margin-bottom: auto;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
 .service-card-name {
-  margin-top: 145px;
+  margin-top: 0;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(36px, 4vw, 54px);
   font-weight: 400;
@@ -1276,7 +1261,7 @@ button:hover > .arrow-icon[data-direction="left"] {
   text-decoration: none;
 }
 
-.social-placeholder-list {
+.social-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
@@ -1285,13 +1270,23 @@ button:hover > .arrow-icon[data-direction="left"] {
   border-top: 1px solid var(--line);
 }
 
-.social-placeholder-list .eyebrow {
+.social-links .eyebrow {
   width: 100%;
 }
 
-.social-placeholder-list > span:not(.eyebrow) {
+.social-links > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 8px;
   color: var(--muted);
   font-size: 11px;
+  text-decoration: none;
+}
+
+.social-links > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .booking-page {
@@ -1493,8 +1488,7 @@ button:hover > .arrow-icon[data-direction="left"] {
   text-transform: uppercase;
 }
 
-.footer-column a,
-.footer-socials span {
+.footer-column a {
   display: inline-flex;
   min-height: 32px;
   align-items: center;
@@ -1514,9 +1508,18 @@ button:hover > .arrow-icon[data-direction="left"] {
   margin-top: 9px;
 }
 
-.footer-socials span {
+.footer-socials a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: rgba(255, 250, 243, 0.7);
   font-size: 11px;
+  text-decoration: none;
+}
+
+.footer-socials a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .footer-bottom {
@@ -2068,10 +2071,13 @@ button:hover > .arrow-icon[data-direction="left"] {
     margin-bottom: 5px;
   }
 
-  .footer-column a,
-  .footer-socials span {
+  .footer-column a {
     min-height: 36px;
     font-size: 11px;
+  }
+
+  .footer-socials a {
+    min-height: 44px;
   }
 
   .footer-contact {
@@ -2082,10 +2088,6 @@ button:hover > .arrow-icon[data-direction="left"] {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 12px;
-  }
-
-  .footer-socials span:first-child {
-    grid-column: 1 / -1;
   }
 
   .footer-bottom {

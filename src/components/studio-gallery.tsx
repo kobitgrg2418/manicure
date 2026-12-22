@@ -102,9 +102,6 @@ export function StudioGallery() {
               sizes="(max-width: 680px) 82vw, (max-width: 1000px) 44vw, 32vw"
               src={image.src}
             />
-            {image.isPlaceholder && (
-              <span className="photo-placeholder-tag">Photo placeholder</span>
-            )}
             <span className="gallery-card-label">{image.label}</span>
           </button>
         ))}
@@ -170,7 +167,6 @@ export function StudioGallery() {
                 sizes="(max-width: 680px) 92vw, 80vw"
                 src={images.gallery[lightboxIndex].src}
               />
-              <span className="photo-placeholder-tag">Photo placeholder</span>
             </div>
             <div className="gallery-dialog-controls">
               <button

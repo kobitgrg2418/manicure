@@ -3,7 +3,7 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import Link from "next/link";
 import { MobileActionBar, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { businessDetails } from "@/config/site";
+import { businessDetails, socialLinks } from "@/config/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -40,6 +40,7 @@ const structuredData = {
   "@type": "BeautySalon",
   name: businessDetails.name,
   telephone: businessDetails.telephone,
+  sameAs: socialLinks.map((social) => social.href),
   address: {
     "@type": "PostalAddress",
     streetAddress: businessDetails.address.street,

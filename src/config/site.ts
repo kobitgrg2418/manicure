@@ -44,4 +44,15 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQue
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
 export const whatsappUrl = `https://wa.me/${businessDetails.phone}`;
 
-export const socialPlaceholders = ["Instagram", "Facebook", "TikTok"] as const;
+export const socialLinks = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/nimolnails_beautystudio/",
+    ariaLabel: "Nimol on Instagram",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@nimolnailsandbeauty?lang=en",
+    ariaLabel: "Nimol on TikTok",
+  },
+] as const;

@@ -5,7 +5,7 @@ import { CurrentYear } from "@/components/current-year";
 import {
   businessDetails,
   mapsUrl,
-  socialPlaceholders,
+  socialLinks,
   whatsappUrl,
 } from "@/config/site";
 
@@ -66,8 +66,16 @@ export function SiteFooter() {
             WhatsApp
           </a>
           <div className="footer-socials">
-            {socialPlaceholders.map((social) => (
-              <span key={social}>{social} (link to add)</span>
+            {socialLinks.map((social) => (
+              <a
+                aria-label={social.ariaLabel}
+                href={social.href}
+                key={social.label}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {social.label}
+              </a>
             ))}
           </div>
         </div>
