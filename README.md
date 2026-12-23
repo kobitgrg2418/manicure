@@ -24,18 +24,17 @@ Use `npm run lint` and `npm run build` to check the app.
 
 ## Images and booking
 
-The current `public/images/hero.mp4` and `hero-poster.jpg` are 544 × 850.
-Replace them with the original phone footage and a sharp poster before making
-desktop encodes; do not upscale the current source. The home page will use
-responsive versions when these files are present:
+The home hero uses full-duration responsive encodes made from
+`public/images/hero-source.mp4`. Keep that original source locally; it is
+gitignored and must not be committed.
 
-- `public/images/hero-desktop.mp4` and `hero-desktop.webm`
-- `public/images/hero-mobile.mp4` and `hero-mobile.webm`
+- `hero-1080.mp4` for desktop (1920 × 960)
+- `hero-720.mp4` for viewports up to 768 px (1280 × 640)
 
-Until those files are added, the hero poster is shown. Reduced-motion visitors
-always see the poster. The current service and gallery photos are stock
-references; replace them with studio photos and update their paths and alt text
-in `src/config/images.ts`.
+The hero retries playback after browser autoplay restrictions and resumes when
+the page or hero becomes visible. The current service and gallery photos are
+reference images; replace them with studio photos and update their paths and alt
+text in `src/config/images.ts`.
 
 Booking requests open WhatsApp. `src/lib/booking.ts` contains the message
 handoff. Replace the sample reviews in `src/config/reviews.ts` with approved

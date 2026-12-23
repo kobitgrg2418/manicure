@@ -1,8 +1,7 @@
 export const images = {
-  heroVideo: "/images/hero.mp4",
-  heroPoster: {
-    src: "/images/hero-poster.jpg",
-    alt: "Close-up of an eye during a lash treatment",
+  heroVideo: {
+    desktopMp4: "/images/hero-1080.mp4",
+    mobileMp4: "/images/hero-720.mp4",
   },
   servicePhotos: {
     nails: {

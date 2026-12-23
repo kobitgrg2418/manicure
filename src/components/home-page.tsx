@@ -2,16 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { HeroVideo } from "@/components/hero-video";
 import { ReviewCards } from "@/components/review-cards";
 import { businessDetails, mapsUrl } from "@/config/site";
 import { images } from "@/config/images";
-
-type HeroMediaAvailability = {
-  desktopWebm: boolean;
-  desktopMp4: boolean;
-  mobileWebm: boolean;
-  mobileMp4: boolean;
-};
 
 function BookingStepIcon({ step }: { step: number }) {
   if (step === 1) {
@@ -36,88 +30,36 @@ function BookingStepIcon({ step }: { step: number }) {
   );
 }
 
-export default function HomePage({
-  heroMedia,
-}: {
-  heroMedia: HeroMediaAvailability;
-}) {
-  const heroVideoAvailable = Object.values(heroMedia).some(Boolean);
+export default function HomePage() {
   const servicePreview = businessDetails.services.slice(0, 3);
 
   return (
     <>
       <section aria-labelledby="home-title" className="hero" id="home-hero">
-        <div className="hero-media" aria-hidden="true">
-          <Image
-            alt=""
-            className="hero-poster"
-            fill
-            priority
-            sizes="100vw"
-            src={images.heroPoster.src}
-          />
-          {heroVideoAvailable && (
-            <video
-              autoPlay
-              className="hero-video"
-              loop
-              muted
-              playsInline
-              poster={images.heroPoster.src}
-              preload="metadata"
-              tabIndex={-1}
-            >
-              {heroMedia.desktopWebm && (
-                <source
-                  media="(min-width: 681px)"
-                  src="/images/hero-desktop.webm"
-                  type="video/webm"
-                />
-              )}
-              {heroMedia.desktopMp4 && (
-                <source
-                  media="(min-width: 681px)"
-                  src="/images/hero-desktop.mp4"
-                  type="video/mp4"
-                />
-              )}
-              {heroMedia.mobileWebm && (
-                <source
-                  media="(max-width: 680px)"
-                  src="/images/hero-mobile.webm"
-                  type="video/webm"
-                />
-              )}
-              {heroMedia.mobileMp4 && (
-                <source
-                  media="(max-width: 680px)"
-                  src="/images/hero-mobile.mp4"
-                  type="video/mp4"
-                />
-              )}
-            </video>
-          )}
+        <div aria-hidden="true" className="hero-media">
+          <HeroVideo />
           <div className="hero-shade" />
         </div>
 
         <div className="hero-content page-shell">
-          <p className="eyebrow">Nails and beauty · Pokhara</p>
-          <h1 id="home-title">A little space for you.</h1>
-          <p className="hero-description">
-            Nails, lashes, makeup, manicure, and pedicure at Nimol Nails and
-            Beauty Studio.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-cream" href="/book">
-              Book appointment <ArrowIcon />
-            </Link>
-            <Link className="hero-secondary-link" href="/services">
-              Explore services <ArrowIcon />
-            </Link>
+          <div className="hero-copy">
+            <p className="eyebrow">Nails and beauty · Pokhara</p>
+            <p className="hero-description">A little space for you.</p>
+            <div className="hero-actions">
+              <Link className="button button-cream" href="/book">
+                Book appointment <ArrowIcon />
+              </Link>
+              <Link className="hero-secondary-link" href="/services">
+                Explore services <ArrowIcon />
+              </Link>
+            </div>
+            <p className="hero-location">
+              {businessDetails.address.street}, {businessDetails.address.locality}
+            </p>
           </div>
-          <p className="hero-location">
-            {businessDetails.address.street}, {businessDetails.address.locality}
-          </p>
+          <h1 className="hero-wordmark" id="home-title">
+            NIMOL
+          </h1>
         </div>
       </section>
 

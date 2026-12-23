@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# original hero footage
+/public/images/hero-source.mp4
+
 # vercel
 .vercel
 
